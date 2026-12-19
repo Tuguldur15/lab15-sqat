@@ -69,4 +69,16 @@ class CalculatorTest {
     void divideByZeroThrows() {
         assertThrows(IllegalArgumentException.class, () -> calc.divide(10, 0));
     }
+
+    @Test
+    @DisplayName("percentOf: энгийн хувь")
+    void percentOfNormal() {
+        assertEquals(25.0, calc.percentOf(1, 4));
+    }
+
+    @Test
+    @DisplayName("percentOf: 0-д хуваахад 0 буцаана")
+    void percentOfZeroDivisorReturnsZero() {
+        assertEquals(0.0, calc.percentOf(5, 0));
+    }
 }
